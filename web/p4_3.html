@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Slider</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 90%;
+      max-width: 700px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+      color: white;
+      font-size: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .nav-btn:hover {
+      background: rgba(0,0,0,0.7);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .caption {
+        font-size: 16px;
+        left: 15px;
+        bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider-container">
+  <div class="slides" id="slideTrack">
+    <!-- Replace image src with your own links -->
+    <div class="slide">
+      <img src="d:\photos\wallpaper\minicooper.jpg" alt="Car 1">
+      <div class="caption">Car 1</div>
+    </div>
+    <div class="slide">
+      <img src="d:\photos\wallpaper\sedan.jpg" alt="Car 2">
+      <div class="caption">Car 2</div>
+    </div>
+    <div class="slide">
+      <img src="d:\photos\wallpaper\suv.jpg" alt="Car 3">
+      <div class="caption">Car 3</div>
+    </div>
+  </div>
+
+  <!-- Navigation buttons -->
+  <button class="nav-btn prev" onclick="prevSlide()">❮</button>
+  <button class="nav-btn next" onclick="nextSlide()">❯</button>
+</div>
+
+<script>
+  const slides = document.getElementById('slideTrack');
+  const totalSlides = slides.children.length;
+  let currentIndex = 0;
+
+  function updateSlidePosition() {
+    slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateSlidePosition();
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    updateSlidePosition();
+  }
+
+  // Optional: Auto-slide every 4 seconds
+  setInterval(nextSlide, 4000);
+</script>
+
+</body>
+</html>

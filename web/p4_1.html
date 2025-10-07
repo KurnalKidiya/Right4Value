@@ -1,0 +1,41 @@
+<h2>FAQs</h2>
+<div class="faq">
+   <button class="faq-question">What documents are required to buy a car?</button>
+  <div class="faq-answer">You will need a valid government-issued ID (like Aadhar or PAN), address proof, passport-size photographs, and income proof if applying for a loan.</div>
+
+  <button class="faq-question">What is the warranty period for the cars?</button>
+  <div class="faq-answer"> All new cars come with a manufacturer warranty, usually ranging from 3 to 5 years, depending on the brand and model.</div>
+
+  <button class="faq-question">What is your return policy?</button>
+  <div class="faq-answer">You can return any car within 7 days of purchase.</div>
+
+  <button class="faq-question">Do you offer financing options?</button>
+  <div class="faq-answer">Yes, we offer various car loan plans through partnered banks.</div>
+</div>
+
+<style>
+.faq-answer {
+  display: none;
+  padding: 10px;
+  background-color: #fcfcfc;
+}
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  background: #87b0f3;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+}
+</style>
+
+<script>
+const faqBtns = document.querySelectorAll('.faq-question');
+faqBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.nextElementSibling.style.display =
+      btn.nextElementSibling.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
